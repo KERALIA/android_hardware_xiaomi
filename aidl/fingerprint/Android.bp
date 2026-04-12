@@ -1,5 +1,5 @@
 //
-// Copyright (C) 2024-2025 The LineageOS Project
+// SPDX-FileCopyrightText: The LineageOS Project
 //               2024 Paranoid Android
 //
 // SPDX-License-Identifier: Apache-2.0
@@ -11,11 +11,13 @@ soong_config_module_type {
     config_namespace: "XIAOMI_BIOMETRICS_FINGERPRINT",
     bool_variables: [
         "RUN_32BIT",
-        "USE_NEW_IMPL",
+    ],
+    value_variables: [
+        "IMPL_VER",
     ],
     properties: [
         "compile_multilib",
-        "cflags",
+        "cppflags",
     ],
 }
 
@@ -29,8 +31,8 @@ xiaomi_hardware_biometrics_config_default {
             },
             compile_multilib: "prefer32",
         },
-        USE_NEW_IMPL: {
-            cflags: ["-DDEVICE_USES_NEW_IMPLEMENTATION"],
+        IMPL_VER: {
+            cppflags: ["-DIMPL_%s"],
         },
     },
 }
